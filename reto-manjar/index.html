@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Que gane el sabor · Reto del cake de manjar</title>
-<meta name="description" content="Inscríbete como jurado o trae tu cake de manjar. Prueba a ciegas contra el de Fud Lab, sin azúcar refinada.">
+<meta name="description" content="Inscríbete como jurado o trae tu cake de manjar tradicional. Prueba a ciegas contra el de Fud Lab, que no tiene azúcar refinada.">
 <meta property="og:title" content="Que gane el sabor · Reto del cake de manjar">
 <meta property="og:description" content="Inscríbete como jurado o trae tu cake de manjar. Prueba a ciegas.">
 <meta property="og:image" content="https://guias.rebootlifestyle.com/reto-manjar/manjar.jpg">
@@ -37,7 +37,7 @@ h1 span{color:var(--y)}
 <main class="wrap">
 <section class="intro" id="inicio">
   <h1>Que gane <span>el sabor</span></h1>
-  <p>Vamos a poner el cake de manjar de Fud Lab al lado de los mejores de Panamá. A ciegas.</p>
+  <p>Vamos a poner el cake de manjar de Fud Lab al lado de los mejores cakes de manjar tradicionales de Panamá, los de siempre, con azúcar refinada. A ciegas.</p>
   <p>El de Fud Lab no tiene azúcar refinada y lleva harina de almendra. Tú decides cuál está más rico.</p>
   <p>Inscríbete como jurado o trae tu cake. La fecha y el lugar te los confirmamos por WhatsApp.</p>
   <div class="choices">
@@ -100,7 +100,7 @@ textarea{min-height:84px;resize:vertical}
 
 <form id="f-retador" novalidate>
   <h2>Tengo un cake de manjar</h2>
-  <p class="sub">Lo ponemos a ciegas al lado del de Fud Lab, frente al jurado.</p>
+  <p class="sub">Tiene que ser un cake de manjar tradicional, con azúcar refinada. Lo ponemos a ciegas al lado del de Fud Lab, frente al jurado.</p>
   <label class="q" for="r-nombre">Tu nombre</label>
   <input id="r-nombre" type="text" autocomplete="name" maxlength="80" required>
   <label class="q" id="l-quien">¿Quién lo hace?</label>
@@ -118,6 +118,7 @@ textarea{min-height:84px;resize:vertical}
   <input id="r-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="6000-0000" maxlength="25" required>
   <label class="q" for="r-sobre">Cuéntanos de tu cake en una línea <small>(opcional)</small></label>
   <textarea id="r-sobre" maxlength="300"></textarea>
+  <label class="check"><input id="r-azucar" type="checkbox"> Mi cake es de receta tradicional, con azúcar refinada.</label>
   <label class="check"><input id="r-18" type="checkbox"> Tengo 18 años o más.</label>
   <label class="check"><input id="r-ok" type="checkbox"> Acepto que me escriban por WhatsApp para coordinar el reto y que la prueba se grabe para Instagram.</label>
   <button class="btn y" type="submit">Inscribir mi cake</button>
@@ -233,13 +234,14 @@ $("f-retador").addEventListener("submit", async e => {
   if (!picked.quien_lo_hace) return errorDe(f, "Dinos quién lo hace.");
   if (picked.quien_lo_hace === "negocio" && $("r-neg").value.trim().length < 2) return errorDe(f, "Escribe el nombre del negocio.");
   if (wa.length < 7 || wa.length > 15) return errorDe(f, "Revisa tu WhatsApp.");
-  if (!$("r-18").checked || !$("r-ok").checked) return errorDe(f, "Marca las dos casillas para inscribirte.");
+  if (!$("r-azucar").checked) return errorDe(f, "El reto es contra cakes tradicionales, con azúcar refinada.");
+  if (!$("r-18").checked || !$("r-ok").checked) return errorDe(f, "Marca las casillas para inscribirte.");
   errorDe(f, ""); btn.disabled = true; btn.textContent = "Guardando…";
   try {
     await guardar({ rol: "retador", nombre, quien_lo_hace: picked.quien_lo_hace,
       negocio: picked.quien_lo_hace === "negocio" ? $("r-neg").value.trim() : null,
       instagram: limpiaIg($("r-ig").value) || null, whatsapp: wa, sobre_el_cake: $("r-sobre").value.trim() || null,
-      mayor_18: true, acepta_contacto: true, origen: ORIGEN });
+      lleva_azucar: true, mayor_18: true, acepta_contacto: true, origen: ORIGEN });
     $("dr-hola").textContent = "¡Recibido, " + primer(nombre) + "!";
     show("d-retador");
   } catch (err) {
