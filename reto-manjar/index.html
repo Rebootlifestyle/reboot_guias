@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Que gane el sabor · Reto del cake de manjar</title>
-<meta name="description" content="Inscríbete como jurado o trae tu cake de manjar tradicional. Prueba a ciegas contra el de Fud Lab, que no tiene azúcar refinada.">
+<meta name="description" content="Postúlate como jurado o trae tu cake de manjar tradicional. Prueba a ciegas contra el de Fud Lab, que no tiene azúcar refinada.">
 <meta property="og:title" content="Que gane el sabor · Reto del cake de manjar">
-<meta property="og:description" content="Inscríbete como jurado o trae tu cake de manjar. Prueba a ciegas.">
+<meta property="og:description" content="Postúlate como jurado o trae tu cake de manjar. Prueba a ciegas.">
 <meta property="og:image" content="https://guias.rebootlifestyle.com/reto-manjar/manjar.jpg">
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ h1 span{color:var(--y)}
   <h1>Que gane <span>el sabor</span></h1>
   <p>Vamos a poner el cake de manjar de Fud Lab al lado de los mejores cakes de manjar tradicionales de Panamá, los de siempre, con azúcar refinada. A ciegas.</p>
   <p>El de Fud Lab no tiene azúcar refinada y lleva harina de almendra. Tú decides cuál está más rico.</p>
-  <p>Inscríbete como jurado o trae tu cake. La fecha y el lugar te los confirmamos por WhatsApp.</p>
+  <p>Postúlate como jurado o trae tu cake. Vamos a escoger a los jurados, y si quedas, te escribimos por WhatsApp.</p>
   <div class="choices">
     <button class="btn y" type="button" data-go="jurado">Quiero ser jurado</button>
     <button class="btn o" type="button" data-go="retador">Tengo un cake de manjar</button>
@@ -92,7 +92,7 @@ textarea{min-height:84px;resize:vertical}
   </div>
   <label class="check"><input id="j-18" type="checkbox"> Tengo 18 años o más.</label>
   <label class="check"><input id="j-ok" type="checkbox"> Acepto que me escriban por WhatsApp para coordinar el reto y que la prueba se grabe para Instagram.</label>
-  <button class="btn y" type="submit">Inscribirme</button>
+  <button class="btn y" type="submit">Postularme</button>
   <p class="err" role="alert"></p>
   <p class="note">Tus datos solo se usan para organizar el reto. No te vamos a mandar promociones.</p>
   <button class="back" type="button" data-go="inicio">Volver</button>
@@ -121,7 +121,7 @@ textarea{min-height:84px;resize:vertical}
   <label class="check"><input id="r-azucar" type="checkbox"> Mi cake es de receta tradicional, con azúcar refinada.</label>
   <label class="check"><input id="r-18" type="checkbox"> Tengo 18 años o más.</label>
   <label class="check"><input id="r-ok" type="checkbox"> Acepto que me escriban por WhatsApp para coordinar el reto y que la prueba se grabe para Instagram.</label>
-  <button class="btn y" type="submit">Inscribir mi cake</button>
+  <button class="btn y" type="submit">Postular mi cake</button>
   <p class="err" role="alert"></p>
   <p class="note">Antes de la prueba revisamos cómo se prepara y se conserva cada cake. Tus datos solo se usan para organizar el reto.</p>
   <button class="back" type="button" data-go="inicio">Volver</button>
@@ -138,13 +138,13 @@ textarea{min-height:84px;resize:vertical}
   <h2 id="dj-hola"></h2>
   <p class="tag">Tu nombre de jurado</p>
   <p class="name" id="dj-nombre"></p>
-  <p>Te escribimos por WhatsApp con la fecha y el lugar.</p>
+  <p>En estos días escogemos a los jurados. Si quedas, te escribimos por WhatsApp.</p>
   <p class="note">Mándale este link a quien se crea experto en manjar.</p>
   <button class="btn o" type="button" id="copiar">Copiar el link</button>
 </section>
 <section class="done" id="d-retador" aria-live="polite">
   <h2 id="dr-hola"></h2>
-  <p>Te escribimos por WhatsApp para coordinar la prueba.</p>
+  <p>Vamos a revisar los cakes y escoger a los retadores. Si quedas, te escribimos por WhatsApp.</p>
 </section>
 
 <style>
@@ -211,7 +211,7 @@ $("f-jurado").addEventListener("submit", async e => {
   if (wa.length < 7 || wa.length > 15) return errorDe(f, "Revisa tu WhatsApp.");
   if (!picked.dulcero) return errorDe(f, "Dinos qué tan dulcero eres.");
   if (!picked.adivina) return errorDe(f, "Dinos si crees que vas a adivinar.");
-  if (!$("j-18").checked || !$("j-ok").checked) return errorDe(f, "Marca las dos casillas para inscribirte.");
+  if (!$("j-18").checked || !$("j-ok").checked) return errorDe(f, "Marca las dos casillas para postularte.");
   errorDe(f, ""); btn.disabled = true; btn.textContent = "Guardando…";
   const nj = nombreJurado();
   try {
@@ -223,7 +223,7 @@ $("f-jurado").addEventListener("submit", async e => {
     show("d-jurado");
   } catch (err) {
     errorDe(f, "No se pudo guardar. Intenta otra vez o escríbele a @ariereboot por DM.");
-  } finally { btn.disabled = false; btn.textContent = "Inscribirme"; }
+  } finally { btn.disabled = false; btn.textContent = "Postularme"; }
 });
 
 $("f-retador").addEventListener("submit", async e => {
@@ -235,7 +235,7 @@ $("f-retador").addEventListener("submit", async e => {
   if (picked.quien_lo_hace === "negocio" && $("r-neg").value.trim().length < 2) return errorDe(f, "Escribe el nombre del negocio.");
   if (wa.length < 7 || wa.length > 15) return errorDe(f, "Revisa tu WhatsApp.");
   if (!$("r-azucar").checked) return errorDe(f, "El reto es contra cakes tradicionales, con azúcar refinada.");
-  if (!$("r-18").checked || !$("r-ok").checked) return errorDe(f, "Marca las casillas para inscribirte.");
+  if (!$("r-18").checked || !$("r-ok").checked) return errorDe(f, "Marca las casillas para postularte.");
   errorDe(f, ""); btn.disabled = true; btn.textContent = "Guardando…";
   try {
     await guardar({ rol: "retador", nombre, quien_lo_hace: picked.quien_lo_hace,
@@ -246,7 +246,7 @@ $("f-retador").addEventListener("submit", async e => {
     show("d-retador");
   } catch (err) {
     errorDe(f, "No se pudo guardar. Intenta otra vez o escríbele a @ariereboot por DM.");
-  } finally { btn.disabled = false; btn.textContent = "Inscribir mi cake"; }
+  } finally { btn.disabled = false; btn.textContent = "Postular mi cake"; }
 });
 
 $("copiar").addEventListener("click", async () => {
